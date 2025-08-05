@@ -13,25 +13,36 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/api/fruits")
 public class FruitsController {
-    final FruitsService fruitsService;
+   private final FruitsService fruitsService;
     public FruitsController(FruitsService fruitsService){
         this.fruitsService = fruitsService;
     }
-    @GetMapping
+    @GetMapping("/getAllFruits")
     public ResponseEntity<List<Fruits>> getAllFruits(){
         return new ResponseEntity<>(fruitsService.getAllFruits(), HttpStatus.OK);
     }
-    @PostMapping
+    @PostMapping("/createFruits")
     public ResponseEntity<Fruits> createFruits(@RequestBody Fruits fruits){
         return  new ResponseEntity<>(fruitsService.createFruit(fruits), HttpStatus.CREATED);
     }
-    @GetMapping("/{id}")
-    public ResponseEntity<Fruits> getFruitById(@PathVariable Long idFruits){
-        Optional<Fruits> fruit = fruitsService.getFruitById(idFruits);
-        if(fruit.isPresent()){
-            return new ResponseEntity<>(fruit.get(), HttpStatus.OK);
+    /*@GetMapping("/{idFruits}")
+    public ResponseEntity<Fruits> getFruitByIds(@PathVariable Long idFruits){
+        Fruits fruits=  fruitsService.getFruitById(idFruits);
+        if(fruits.isPresent()){
+            return new ResponseEntity<>(fruits.get(), HttpStatus.OK);
         }
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
+     */
+    @PutMapping("/updateFruit/{idFruits}")
+    public Fruits updateFruit(@PathVariable Long idFruits, @RequestBody Fruits fruits){
+        return fruitsService.updatFruits(idFruits, fruits);
+
+    }
+    @DeleteMapping("/deleteFruits/{id}")
+    public String deleteFruits(@PathVariable Long id){
+        return fruitsService.deleteFruit(id);
     }
 
 

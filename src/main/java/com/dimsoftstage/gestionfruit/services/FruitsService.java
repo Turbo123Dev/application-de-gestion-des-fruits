@@ -12,7 +12,7 @@ import java.util.Optional;
 public class FruitsService {
 
     @Autowired
-   final FruitsRepository fruitsRepository;
+   private final FruitsRepository fruitsRepository;
 
     public FruitsService(FruitsRepository fruitsRepository){
         this.fruitsRepository = fruitsRepository;
@@ -23,7 +23,24 @@ public class FruitsService {
     public Fruits createFruit(Fruits fruit){
         return fruitsRepository.save(fruit);
     }
-    public Optional<Fruits> getFruitById(Long idFruit){
-       return fruitsRepository.findById(idFruit);
+    /*public Fruits rechercheFruitByID(Long id){
+        return fruitsRepository.findAllById(id).orElseThrows(()->new RuntimeException("le produit demander n'existe pas"));
+    }
+
+     */
+
+    public Fruits updatFruits(Long idFruit, Fruits fruits){
+        return fruitsRepository.findById(idFruit)
+                .map(f->{
+                    f.setNomFruit(fruits.getNomFruit());
+                    f.setCouleurFruit(fruits.getCouleurFruit());
+                    f.setDescriptionFruit(fruits.getDescriptionFruit());
+                    return fruitsRepository.save(f);
+                }).orElseThrow(()->new RuntimeException("le produit demamander n'existe pas "));
+
+        }
+        public String deleteFruit(Long idFruits){
+            fruitsRepository.deleteById(idFruits);
+            return "votre produit a ete supprimer avec succes ";
     }
 }
